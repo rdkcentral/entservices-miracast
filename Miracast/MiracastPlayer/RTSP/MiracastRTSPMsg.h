@@ -506,7 +506,7 @@ class MiracastRTSPMsg
 
         MiracastPlayerState get_state(void);
 
-        MiracastError initiate_TCP(std::string goIP);
+        MiracastError initiate_TCP(const std::string& goIP);
         MiracastError start_streaming( VIDEO_RECT_STRUCT video_rect );
         MiracastError stop_streaming( MiracastPlayerState state );
         void set_state( MiracastPlayerState state , bool send_notification = false , MiracastPlayerReasonCode reason_code = WPEFramework::Exchange::IMiracastPlayer::REASON_CODE_SUCCESS );

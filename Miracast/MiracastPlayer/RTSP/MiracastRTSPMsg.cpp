@@ -952,7 +952,7 @@ RTSP_STATUS MiracastRTSPMsg::receive_buffer_timedOut(int socket_fd, void *buffer
     return status;
 }
 
-MiracastError MiracastRTSPMsg::initiate_TCP(std::string goIP)
+MiracastError MiracastRTSPMsg::initiate_TCP(const std::string& goIP)
 {
     MIRACASTLOG_TRACE("Entering...");
     MiracastError ret = MIRACAST_FAIL;
