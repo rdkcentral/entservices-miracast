@@ -543,7 +543,7 @@ class MiracastRTSPMsg
         unsigned int get_wait_timeout(void);
         RTSP_STATUS receive_buffer_timedOut(int sockfd, void *buffer, size_t buffer_len , unsigned int wait_time_ms = RTSP_REQUEST_RECV_TIMEOUT );
         bool wait_data_timeout(int m_Sockfd, unsigned int ms);
-        RTSP_STATUS send_rstp_msg(int sockfd, std::string rtsp_response_buffer);
+        RTSP_STATUS send_rstp_msg(int sockfd, const std::string& rtsp_response_buffer);
         MiracastError updateVideoRectangle( const VIDEO_RECT_STRUCT& videorect );
         int validateGetParameterContentLength(std::string& input);
 

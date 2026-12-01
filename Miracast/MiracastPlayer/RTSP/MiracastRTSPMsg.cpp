@@ -1103,7 +1103,7 @@ MiracastError MiracastRTSPMsg::initiate_TCP(const std::string& goIP)
     return ret;
 }
 
-RTSP_STATUS MiracastRTSPMsg::send_rstp_msg(int socket_fd, std::string rtsp_response_buffer)
+RTSP_STATUS MiracastRTSPMsg::send_rstp_msg(int socket_fd, const std::string& rtsp_response_buffer)
 {
     int read_ret = 0;
     read_ret = send(socket_fd, rtsp_response_buffer.c_str(), rtsp_response_buffer.length(), 0);
