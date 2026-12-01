@@ -142,7 +142,7 @@ private:
     void remove_ARPEntry(std::string& ipAddress);
     void create_DeviceCacheData(std::string deviceMAC,std::string authType,std::string modelName,std::string deviceType, bool force_overwrite);
     void set_localIp(std::string ipAddr);
-    void set_SourcePeerIface(std::string& devMac, std::string peer_iface_mac);
+    void set_SourcePeerIface(std::string& devMac, const std::string& peer_iface_mac);
     std::string get_SourcePeerIface(std::string& devMac);
 
     MiracastServiceNotifier *m_notify_handler;

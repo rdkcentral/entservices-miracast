@@ -1593,7 +1593,7 @@ void MiracastController::reset_WFDSourceName(void)
     m_connected_device_name.clear();
 }
 
-void MiracastController::set_SourcePeerIface(std::string& devMac, std::string peer_iface_mac)
+void MiracastController::set_SourcePeerIface(std::string& devMac, const std::string& peer_iface_mac)
 {
     MIRACASTLOG_TRACE("Entering...");
     DeviceInfo *device_info_ptr = MiracastController::get_device_details(devMac);
