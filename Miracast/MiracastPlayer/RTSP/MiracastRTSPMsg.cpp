@@ -1512,7 +1512,7 @@ RTSP_STATUS MiracastRTSPMsg::validate_rtsp_m4_response_back(const std::string& r
     return (status_code);
 }
 
-RTSP_STATUS MiracastRTSPMsg::validate_rtsp_m5_msg_m6_send_request(std::string rtsp_m5_msg_buffer)
+RTSP_STATUS MiracastRTSPMsg::validate_rtsp_m5_msg_m6_send_request(const std::string& rtsp_m5_msg_buffer)
 {
     RTSP_STATUS status_code = RTSP_INVALID_MSG_RECEIVED;
     MIRACASTLOG_TRACE("Entering...");
