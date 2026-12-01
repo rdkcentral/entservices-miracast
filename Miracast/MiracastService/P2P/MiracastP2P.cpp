@@ -494,7 +494,7 @@ MiracastError MiracastP2P::stop_discover_devices(void)
     return ret;
 }
 
-MiracastError MiracastP2P::connect_device(std::string MAC,std::string authType )
+MiracastError MiracastP2P::connect_device(const std::string& MAC,const std::string& authType )
 {
     MIRACASTLOG_TRACE("Entering...");
     MiracastError ret = MIRACAST_FAIL;
