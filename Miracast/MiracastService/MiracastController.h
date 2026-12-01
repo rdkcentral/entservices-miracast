@@ -171,7 +171,7 @@ private:
     uint64_t m_stop_discovery_posted{0};
     uint64_t m_stop_discovery_processed{0};
     eCONTROLLER_FW_STATES convertP2PtoSessionActions(P2P_EVENTS eventId);
-    std::string start_DHCPServer(std::string interface);
+    std::string start_DHCPServer(const std::string& interface);
 };
 
 #endif

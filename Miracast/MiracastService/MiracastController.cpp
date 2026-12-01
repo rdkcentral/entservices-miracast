@@ -345,7 +345,7 @@ std::string MiracastController::start_DHCPClient(const std::string& interface, s
     return local_addr;
 }
 
-std::string MiracastController::start_DHCPServer(std::string interface)
+std::string MiracastController::start_DHCPServer(const std::string& interface)
 {
     MIRACASTLOG_TRACE("Entering...");
     std::string command = "";
