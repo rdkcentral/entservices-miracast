@@ -1460,7 +1460,7 @@ void MiracastController::flush_current_session(void )
     MIRACASTLOG_TRACE("Exiting...");
 }
 
-void MiracastController::accept_client_connection(std::string is_accepted)
+void MiracastController::accept_client_connection(const std::string& is_accepted)
 {
     CONTROLLER_MSGQ_STRUCT controller_msgq_data = {0};
 

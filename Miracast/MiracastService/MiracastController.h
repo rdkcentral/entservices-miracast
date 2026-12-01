@@ -99,7 +99,7 @@ public:
     MiracastError set_FriendlyName(std::string friendly_name , bool apply = false);
     std::string get_FriendlyName(void);
     void set_enable(bool is_enabled);
-    void accept_client_connection(std::string is_accepted);
+    void accept_client_connection(const std::string& is_accepted);
 
     void set_WFDSourceMACAddress(std::string MAC_Addr);
     void set_WFDSourceName(std::string device_name);
