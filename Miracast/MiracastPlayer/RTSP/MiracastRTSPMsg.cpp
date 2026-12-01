@@ -695,7 +695,7 @@ std::string MiracastRTSPMsg::get_parser_field_n_value_by_name(const std::string&
     return std::string("");
 }
 
-std::string MiracastRTSPMsg::parse_received_parser_field_value(std::string rtsp_msg_buffer , RTSP_PARSER_FIELDS parse_field )
+std::string MiracastRTSPMsg::parse_received_parser_field_value(const std::string& rtsp_msg_buffer , RTSP_PARSER_FIELDS parse_field )
 {
     std::string seq_str = "";
     std::stringstream ss(rtsp_msg_buffer);
