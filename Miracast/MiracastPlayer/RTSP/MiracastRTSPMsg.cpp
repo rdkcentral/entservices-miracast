@@ -1556,7 +1556,7 @@ RTSP_STATUS MiracastRTSPMsg::validate_rtsp_m5_msg_m6_send_request(const std::str
     return (status_code);
 }
 
-RTSP_STATUS MiracastRTSPMsg::validate_rtsp_m6_ack_m7_send_request(std::string rtsp_m6_ack_buffer)
+RTSP_STATUS MiracastRTSPMsg::validate_rtsp_m6_ack_m7_send_request(const std::string& rtsp_m6_ack_buffer)
 {
     RTSP_STATUS status_code = RTSP_INVALID_MSG_RECEIVED;
 
