@@ -704,7 +704,7 @@ void MiracastController::create_DeviceCacheData(std::string deviceMAC,std::strin
     MIRACASTLOG_TRACE("Exiting...");
 }
 
-DeviceInfo *MiracastController::get_device_details(std::string MAC)
+DeviceInfo *MiracastController::get_device_details(const std::string& MAC)
 {
     DeviceInfo *deviceInfo = nullptr;
     std::size_t found;
