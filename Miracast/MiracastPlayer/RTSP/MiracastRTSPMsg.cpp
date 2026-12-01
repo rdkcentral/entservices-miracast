@@ -673,7 +673,7 @@ std::string MiracastRTSPMsg::get_parser_field_value(RTSP_PARSER_FIELDS parse_fie
     return "";
 }
 
-std::string MiracastRTSPMsg::get_parser_field_n_value_by_name(std::string request_field_name )
+std::string MiracastRTSPMsg::get_parser_field_n_value_by_name(const std::string& request_field_name )
 {
     RTSP_PARSER_FIELDS parse_field = static_cast<RTSP_PARSER_FIELDS>(RTSP_PARSER_FIELD_START+1);
     MIRACASTLOG_TRACE("Entering [%#04X]...",parse_field);
