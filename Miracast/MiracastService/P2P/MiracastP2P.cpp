@@ -577,7 +577,7 @@ std::string MiracastP2P::get_FriendlyName(void)
     return m_friendly_name;
 }
 
-MiracastError MiracastP2P::remove_GroupInterface(std::string group_iface_name )
+MiracastError MiracastP2P::remove_GroupInterface(const std::string& group_iface_name )
 {
     MiracastError ret = MIRACAST_OK;
     MIRACASTLOG_TRACE("Entering..");
