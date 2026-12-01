@@ -719,7 +719,7 @@ std::string MiracastRTSPMsg::parse_received_parser_field_value(const std::string
     return seq_str.c_str();
 }
 
-std::string MiracastRTSPMsg::generate_request_response_msg(RTSP_MSG_FMT_SINK2SRC msg_fmt_needed, std::string received_session_no , std::string append_data1 , RTSP_ERRORCODES error_code )
+std::string MiracastRTSPMsg::generate_request_response_msg(RTSP_MSG_FMT_SINK2SRC msg_fmt_needed, const std::string& received_session_no , std::string append_data1 , RTSP_ERRORCODES error_code )
 {
     MIRACASTLOG_TRACE("Entering...");
     std::vector<const char *> sprintf_args;

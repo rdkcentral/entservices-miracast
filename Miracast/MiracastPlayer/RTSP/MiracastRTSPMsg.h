@@ -535,7 +535,7 @@ class MiracastRTSPMsg
         std::string get_parser_field_value(RTSP_PARSER_FIELDS parse_field);
         std::string get_parser_field_n_value_by_name(const std::string& request_field_name );
         std::string parse_received_parser_field_value(const std::string& rtsp_msg_buffer , RTSP_PARSER_FIELDS parse_field );
-        std::string generate_request_response_msg(RTSP_MSG_FMT_SINK2SRC msg_fmt_needed, std::string received_session_no , std::string append_data1 , RTSP_ERRORCODES error_code = RTSP_ERRORCODE_OK );
+        std::string generate_request_response_msg(RTSP_MSG_FMT_SINK2SRC msg_fmt_needed, const std::string& received_session_no , std::string append_data1 , RTSP_ERRORCODES error_code = RTSP_ERRORCODE_OK );
         bool IsValidSequenceNumber(std::string& receivedSequenceNum);
         std::string get_RequestSequenceNumber(void);
         std::string generate_RequestSequenceNumber(void);
