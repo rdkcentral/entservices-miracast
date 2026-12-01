@@ -513,7 +513,7 @@ class MiracastRTSPMsg
         void store_srcsink_info( std::string client_name, std::string client_mac, std::string src_dev_ip, std::string sink_ip);
         MiracastError create_RTSPThread(void);
         void Release_SocketAndEpollDescriptor(void);
-        RTSP_STATUS validate_rtsp_m1_msg_m2_send_request(std::string rtsp_m1_msg_buffer);
+        RTSP_STATUS validate_rtsp_m1_msg_m2_send_request(const std::string& rtsp_m1_msg_buffer);
         RTSP_STATUS validate_rtsp_m2_request_ack(std::string rtsp_m1_response_ack_buffer);
         RTSP_STATUS validate_rtsp_m3_response_back(std::string rtsp_m3_msg_buffer);
         RTSP_STATUS validate_rtsp_m4_response_back(std::string rtsp_m4_msg_buffer);
