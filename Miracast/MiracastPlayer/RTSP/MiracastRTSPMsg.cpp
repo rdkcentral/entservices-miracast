@@ -1635,7 +1635,7 @@ RTSP_STATUS MiracastRTSPMsg::validate_rtsp_m6_ack_m7_send_request(const std::str
     return (status_code);
 }
 
-RTSP_STATUS MiracastRTSPMsg::validate_rtsp_trigger_request_ack(std::string rtsp_trigger_req_ack_buffer , std::string received_seq_num )
+RTSP_STATUS MiracastRTSPMsg::validate_rtsp_trigger_request_ack(const std::string& rtsp_trigger_req_ack_buffer , std::string received_seq_num )
 {
     RTSP_STATUS status_code = RTSP_MSG_FAILURE;
     MIRACASTLOG_TRACE("Entering...");
