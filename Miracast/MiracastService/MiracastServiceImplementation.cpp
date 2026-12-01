@@ -426,9 +426,13 @@ namespace WPEFramework
         {
             MIRACASTLOG_TRACE("Entering ...");
             uint32_t result = Core::ERROR_GENERAL;
-			
+            bool hasCurrentService = false;
+            {
+                lock_guard<mutex> lck(m_DiscoveryStateMutex);
+                hasCurrentService = (nullptr != m_CurrentService);
+            }
 
-	    	if ((m_CurrentService) && (nullptr == service))
+	    	if ((hasCurrentService) && (nullptr == service))
             {
 				MIRACASTLOG_INFO("MiracastServiceImplementation::Configure deinitialize");
                 MIRACASTLOG_TRACE("Call MiracastServiceImplementation deinitialize");
@@ -489,7 +493,7 @@ namespace WPEFramework
             	MiracastServiceImplementation::_instance = nullptr;
             	result = Core::ERROR_NONE;
             }
-            else if ((service) && ( nullptr == m_CurrentService ))
+            else if ((service) && (!hasCurrentService))
             {
                 m_CurrentService = service;
 				MIRACASTLOG_TRACE(" MiracastServiceImplementation initialize...");

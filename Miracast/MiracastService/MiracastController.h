@@ -81,7 +81,7 @@ public:
     std::vector<DeviceInfo *> get_allPeers();
 
     bool get_connection_status();
-    DeviceInfo *get_device_details(std::string mac);
+    DeviceInfo *get_device_details(const std::string& mac);
 
     void send_thundermsg_to_controller_thread(CONTROLLER_MSGQ_STRUCT controller_msgq_data);
 
@@ -95,11 +95,11 @@ public:
     void remove_P2PGroupInstance(void);
     void restart_session(bool start_discovering_enabled);
     void stop_session(bool remove_p2p_group_async = false);
-    std::string get_device_name(std::string mac);
+    std::string get_device_name(const std::string& mac);
     MiracastError set_FriendlyName(std::string friendly_name , bool apply = false);
     std::string get_FriendlyName(void);
     void set_enable(bool is_enabled);
-    void accept_client_connection(std::string is_accepted);
+    void accept_client_connection(const std::string& is_accepted);
 
     void set_WFDSourceMACAddress(std::string MAC_Addr);
     void set_WFDSourceName(std::string device_name);
@@ -131,18 +131,18 @@ private:
     MiracastController(const MiracastController &) = delete;
 
     std::string parse_p2p_event_data(const char *tmpBuff, const char *lookup_data );
-    std::string start_DHCPClient(std::string interface, std::string &default_gw_ip_addr);
+    std::string start_DHCPClient(const std::string& interface, std::string &default_gw_ip_addr);
     MiracastError initiate_TCP(std::string go_ip);
     MiracastError connect_Sink();
     MiracastError create_ControllerFramework(std::string p2p_ctrl_iface);
     MiracastError destroy_ControllerFramework(void);
     void checkAndInitiateP2PBackendDiscovery(void);
-    std::string getifNameByIPv4(std::string ip_address);
+    std::string getifNameByIPv4(const std::string& ip_address);
     bool getConnectionStatusByARPING( const char* remote_address, const char* interface );
     void remove_ARPEntry(std::string& ipAddress);
     void create_DeviceCacheData(std::string deviceMAC,std::string authType,std::string modelName,std::string deviceType, bool force_overwrite);
     void set_localIp(std::string ipAddr);
-    void set_SourcePeerIface(std::string& devMac, std::string peer_iface_mac);
+    void set_SourcePeerIface(std::string& devMac, const std::string& peer_iface_mac);
     std::string get_SourcePeerIface(std::string& devMac);
 
     MiracastServiceNotifier *m_notify_handler;
@@ -171,7 +171,7 @@ private:
     uint64_t m_stop_discovery_posted{0};
     uint64_t m_stop_discovery_processed{0};
     eCONTROLLER_FW_STATES convertP2PtoSessionActions(P2P_EVENTS eventId);
-    std::string start_DHCPServer(std::string interface);
+    std::string start_DHCPServer(const std::string& interface);
 };
 
 #endif
