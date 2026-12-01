@@ -722,7 +722,7 @@ DeviceInfo *MiracastController::get_device_details(const std::string& MAC)
     return deviceInfo;
 }
 
-std::string MiracastController::get_device_name(std::string mac_address)
+std::string MiracastController::get_device_name(const std::string& mac_address)
 {
     MIRACASTLOG_TRACE("Entering...");
     size_t found;
