@@ -256,7 +256,7 @@ std::string MiracastController::getifNameByIPv4(const std::string& ip_address)
     return ifaceName;
 }
 
-std::string MiracastController::start_DHCPClient(std::string interface, std::string &default_gw_ip_addr)
+std::string MiracastController::start_DHCPClient(const std::string& interface, std::string &default_gw_ip_addr)
 {
     MIRACASTLOG_TRACE("Entering...");
     char data[1024] = {0};
