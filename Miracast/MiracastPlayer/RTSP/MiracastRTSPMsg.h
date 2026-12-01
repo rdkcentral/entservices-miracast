@@ -516,7 +516,7 @@ class MiracastRTSPMsg
         RTSP_STATUS validate_rtsp_m1_msg_m2_send_request(const std::string& rtsp_m1_msg_buffer);
         RTSP_STATUS validate_rtsp_m2_request_ack(const std::string& rtsp_m1_response_ack_buffer);
         RTSP_STATUS validate_rtsp_m3_response_back(const std::string& rtsp_m3_msg_buffer);
-        RTSP_STATUS validate_rtsp_m4_response_back(std::string rtsp_m4_msg_buffer);
+        RTSP_STATUS validate_rtsp_m4_response_back(const std::string& rtsp_m4_msg_buffer);
         RTSP_STATUS validate_rtsp_m5_msg_m6_send_request(std::string rtsp_m5_msg_buffer);
         RTSP_STATUS validate_rtsp_m6_ack_m7_send_request(std::string rtsp_m6_ack_buffer);
         RTSP_STATUS validate_rtsp_trigger_request_ack(std::string rtsp_trigger_req_ack_buffer , std::string received_seq_num );
