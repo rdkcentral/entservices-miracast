@@ -209,7 +209,7 @@ std::string MiracastController::parse_p2p_event_data(const char *tmpBuff, const 
     return std::string(return_buf);
 }
 
-std::string MiracastController::getifNameByIPv4(std::string ip_address)
+std::string MiracastController::getifNameByIPv4(const std::string& ip_address)
 {
     struct ifaddrs *ifaddrList = nullptr, *currentifa = nullptr;
     int family, s;

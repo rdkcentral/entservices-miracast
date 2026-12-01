@@ -137,7 +137,7 @@ private:
     MiracastError create_ControllerFramework(std::string p2p_ctrl_iface);
     MiracastError destroy_ControllerFramework(void);
     void checkAndInitiateP2PBackendDiscovery(void);
-    std::string getifNameByIPv4(std::string ip_address);
+    std::string getifNameByIPv4(const std::string& ip_address);
     bool getConnectionStatusByARPING( const char* remote_address, const char* interface );
     void remove_ARPEntry(std::string& ipAddress);
     void create_DeviceCacheData(std::string deviceMAC,std::string authType,std::string modelName,std::string deviceType, bool force_overwrite);
