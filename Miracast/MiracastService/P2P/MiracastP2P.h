@@ -93,12 +93,12 @@ public:
     void reset_WFDParameters();
     MiracastError discover_devices(void);
     MiracastError stop_discover_devices(void);
-    MiracastError connect_device(std::string MAC,std::string authType = "pbc");
+    MiracastError connect_device(const std::string& MAC,const std::string& authType = "pbc");
     MiracastError cancel_negotiation(void);
 
     MiracastError set_FriendlyName(std::string friendly_name , bool apply=false );
     std::string get_FriendlyName(void);
-    MiracastError remove_GroupInterface(std::string group_iface_name);
+    MiracastError remove_GroupInterface(const std::string& group_iface_name);
 };
 
 #endif

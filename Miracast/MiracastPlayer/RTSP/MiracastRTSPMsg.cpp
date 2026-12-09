@@ -673,7 +673,7 @@ std::string MiracastRTSPMsg::get_parser_field_value(RTSP_PARSER_FIELDS parse_fie
     return "";
 }
 
-std::string MiracastRTSPMsg::get_parser_field_n_value_by_name(std::string request_field_name )
+std::string MiracastRTSPMsg::get_parser_field_n_value_by_name(const std::string& request_field_name )
 {
     RTSP_PARSER_FIELDS parse_field = static_cast<RTSP_PARSER_FIELDS>(RTSP_PARSER_FIELD_START+1);
     MIRACASTLOG_TRACE("Entering [%#04X]...",parse_field);
@@ -695,7 +695,7 @@ std::string MiracastRTSPMsg::get_parser_field_n_value_by_name(std::string reques
     return std::string("");
 }
 
-std::string MiracastRTSPMsg::parse_received_parser_field_value(std::string rtsp_msg_buffer , RTSP_PARSER_FIELDS parse_field )
+std::string MiracastRTSPMsg::parse_received_parser_field_value(const std::string& rtsp_msg_buffer , RTSP_PARSER_FIELDS parse_field )
 {
     std::string seq_str = "";
     std::stringstream ss(rtsp_msg_buffer);
@@ -719,7 +719,7 @@ std::string MiracastRTSPMsg::parse_received_parser_field_value(std::string rtsp_
     return seq_str.c_str();
 }
 
-std::string MiracastRTSPMsg::generate_request_response_msg(RTSP_MSG_FMT_SINK2SRC msg_fmt_needed, std::string received_session_no , std::string append_data1 , RTSP_ERRORCODES error_code )
+std::string MiracastRTSPMsg::generate_request_response_msg(RTSP_MSG_FMT_SINK2SRC msg_fmt_needed, const std::string& received_session_no , std::string append_data1 , RTSP_ERRORCODES error_code )
 {
     MIRACASTLOG_TRACE("Entering...");
     std::vector<const char *> sprintf_args;
@@ -952,7 +952,7 @@ RTSP_STATUS MiracastRTSPMsg::receive_buffer_timedOut(int socket_fd, void *buffer
     return status;
 }
 
-MiracastError MiracastRTSPMsg::initiate_TCP(std::string goIP)
+MiracastError MiracastRTSPMsg::initiate_TCP(const std::string& goIP)
 {
     MIRACASTLOG_TRACE("Entering...");
     MiracastError ret = MIRACAST_FAIL;
@@ -1103,7 +1103,7 @@ MiracastError MiracastRTSPMsg::initiate_TCP(std::string goIP)
     return ret;
 }
 
-RTSP_STATUS MiracastRTSPMsg::send_rstp_msg(int socket_fd, std::string rtsp_response_buffer)
+RTSP_STATUS MiracastRTSPMsg::send_rstp_msg(int socket_fd, const std::string& rtsp_response_buffer)
 {
     int read_ret = 0;
     read_ret = send(socket_fd, rtsp_response_buffer.c_str(), rtsp_response_buffer.length(), 0);
@@ -1232,7 +1232,7 @@ RTSP_STATUS MiracastRTSPMsg::validate_rtsp_generic_request_response( std::string
     return status_code;
 }
 
-RTSP_STATUS MiracastRTSPMsg::validate_rtsp_m1_msg_m2_send_request(std::string rtsp_m1_msg_buffer)
+RTSP_STATUS MiracastRTSPMsg::validate_rtsp_m1_msg_m2_send_request(const std::string& rtsp_m1_msg_buffer)
 {
     RTSP_STATUS status_code = RTSP_INVALID_MSG_RECEIVED;
 
@@ -1299,7 +1299,7 @@ RTSP_STATUS MiracastRTSPMsg::validate_rtsp_m1_msg_m2_send_request(std::string rt
     return (status_code);
 }
 
-RTSP_STATUS MiracastRTSPMsg::validate_rtsp_m2_request_ack(std::string rtsp_m2_resp_ack_buffer)
+RTSP_STATUS MiracastRTSPMsg::validate_rtsp_m2_request_ack(const std::string& rtsp_m2_resp_ack_buffer)
 {
     RTSP_STATUS status_code = RTSP_INVALID_MSG_RECEIVED;
 
@@ -1403,7 +1403,7 @@ RTSP_STATUS MiracastRTSPMsg::validate_rtsp_m2_request_ack(std::string rtsp_m2_re
     return (status_code);
 }
 
-RTSP_STATUS MiracastRTSPMsg::validate_rtsp_m3_response_back(std::string rtsp_m3_msg_buffer)
+RTSP_STATUS MiracastRTSPMsg::validate_rtsp_m3_response_back(const std::string& rtsp_m3_msg_buffer)
 {
     RTSP_STATUS status_code = RTSP_INVALID_MSG_RECEIVED;
     MIRACASTLOG_TRACE("Entering...");
@@ -1463,7 +1463,7 @@ RTSP_STATUS MiracastRTSPMsg::validate_rtsp_m3_response_back(std::string rtsp_m3_
     return (status_code);
 }
 
-RTSP_STATUS MiracastRTSPMsg::validate_rtsp_m4_response_back(std::string rtsp_m4_msg_buffer)
+RTSP_STATUS MiracastRTSPMsg::validate_rtsp_m4_response_back(const std::string& rtsp_m4_msg_buffer)
 {
     RTSP_STATUS status_code = RTSP_INVALID_MSG_RECEIVED;
     MIRACASTLOG_TRACE("Entering...");
@@ -1512,7 +1512,7 @@ RTSP_STATUS MiracastRTSPMsg::validate_rtsp_m4_response_back(std::string rtsp_m4_
     return (status_code);
 }
 
-RTSP_STATUS MiracastRTSPMsg::validate_rtsp_m5_msg_m6_send_request(std::string rtsp_m5_msg_buffer)
+RTSP_STATUS MiracastRTSPMsg::validate_rtsp_m5_msg_m6_send_request(const std::string& rtsp_m5_msg_buffer)
 {
     RTSP_STATUS status_code = RTSP_INVALID_MSG_RECEIVED;
     MIRACASTLOG_TRACE("Entering...");
@@ -1556,7 +1556,7 @@ RTSP_STATUS MiracastRTSPMsg::validate_rtsp_m5_msg_m6_send_request(std::string rt
     return (status_code);
 }
 
-RTSP_STATUS MiracastRTSPMsg::validate_rtsp_m6_ack_m7_send_request(std::string rtsp_m6_ack_buffer)
+RTSP_STATUS MiracastRTSPMsg::validate_rtsp_m6_ack_m7_send_request(const std::string& rtsp_m6_ack_buffer)
 {
     RTSP_STATUS status_code = RTSP_INVALID_MSG_RECEIVED;
 
@@ -1635,7 +1635,7 @@ RTSP_STATUS MiracastRTSPMsg::validate_rtsp_m6_ack_m7_send_request(std::string rt
     return (status_code);
 }
 
-RTSP_STATUS MiracastRTSPMsg::validate_rtsp_trigger_request_ack(std::string rtsp_trigger_req_ack_buffer , std::string received_seq_num )
+RTSP_STATUS MiracastRTSPMsg::validate_rtsp_trigger_request_ack(const std::string& rtsp_trigger_req_ack_buffer , std::string received_seq_num )
 {
     RTSP_STATUS status_code = RTSP_MSG_FAILURE;
     MIRACASTLOG_TRACE("Entering...");
