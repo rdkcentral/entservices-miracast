@@ -21,6 +21,17 @@
 
 void ControllerThreadCallback(void *args);
 
+bool appendDhcpOutput(char* destination, const size_t capacity, const char* line)
+{
+    if (destination == nullptr || line == nullptr || capacity == 0)
+        return false;
+    const size_t used = strnlen(destination, capacity);
+    if (used >= capacity)
+        return false;
+    const int written = snprintf(destination + used, capacity - used, "%s", line);
+    return written >= 0 && static_cast<size_t>(written) < capacity - used;
+}
+
 MiracastController *MiracastController::m_miracast_ctrl_obj{nullptr};
 
 MiracastController *MiracastController::getInstance(MiracastError &error_code, MiracastServiceNotifier *notifier, std::string p2p_ctrl_iface)
@@ -264,7 +275,7 @@ std::string MiracastController::start_DHCPClient(std::string interface, std::str
     std::size_t len = 0;
     unsigned char retry_count = 5;
 
-    sprintf( sys_cls_file_ifidx , "/sys/class/net/%s/ifindex" , interface.c_str());
+    snprintf( sys_cls_file_ifidx , sizeof(sys_cls_file_ifidx), "/sys/class/net/%s/ifindex" , interface.c_str());
 
     std::ifstream ifIndexFile(sys_cls_file_ifidx);
 
@@ -273,9 +284,7 @@ std::string MiracastController::start_DHCPClient(std::string interface, std::str
         return std::string("");
     }
 
-    sprintf(command, "/sbin/udhcpc -v -i ");
-    sprintf(command + strlen(command), "%s" , interface.c_str());
-    sprintf(command + strlen(command), " -s /etc/wifi_p2p/udhcpc.script 2>&1");
+    snprintf(command, sizeof(command), "/sbin/udhcpc -v -i %s -s /etc/wifi_p2p/udhcpc.script 2>&1", interface.c_str());
     MIRACASTLOG_VERBOSE("command : [%s]", command);
 
     while ( retry_count-- )
@@ -291,9 +300,15 @@ std::string MiracastController::start_DHCPClient(std::string interface, std::str
             memset( data , 0x00 , sizeof(data));
             while (getline(&current_line_buffer, &len, popen_file_ptr) != -1)
             {
-                sprintf(data + strlen(data), "%s" ,  current_line_buffer);
-                popen_buffer = data;
-                MIRACASTLOG_INFO("data : [%s][%s]", data,popen_buffer.c_str());
+                // Keep the bounded `data` buffer only for logging the running output;
+                // regex matching must happen against the freshly-read line itself so a
+                // lease/gateway line that arrives after `data` fills up (1023 bytes) is
+                // never silently dropped from consideration.
+                appendDhcpOutput(data, sizeof(data), current_line_buffer);
+                popen_buffer = current_line_buffer;
+                REMOVE_R(popen_buffer);
+                REMOVE_N(popen_buffer);
+                MIRACASTLOG_INFO("udhcpc line[%s] accumulatedOutput[%s]", popen_buffer.c_str(), data);
 
                 if ( local_addr.empty() && (std::regex_search(popen_buffer, match, localipRegex)))
                 {
@@ -1247,6 +1262,13 @@ void MiracastController::Controller_Thread(void *args)
                             MIRACASTLOG_INFO("CONTROLLER_STOP_DISCOVERING Received\n");
                             stop_session(false);
                             m_start_discovering_enabled = false;
+                            reset_WFDSourceMACAddress();
+                            reset_WFDSourceName();
+                            {
+                                std::lock_guard<std::mutex> lock(m_stop_discovery_mutex);
+                                ++m_stop_discovery_processed;
+                            }
+                            m_stop_discovery_cv.notify_all();
                             sleep(2);
                         }
                         else
@@ -1371,7 +1393,17 @@ void MiracastController::send_thundermsg_to_controller_thread(CONTROLLER_MSGQ_ST
     {
         MIRACASTLOG_INFO("Msg to Controller Action[%#08X]", controller_msgq_data.state);
         controller_msgq_data.msg_type = CONTRLR_FW_MSG;
-        m_controller_thread->send_message(&controller_msgq_data, CONTROLLER_MSGQ_SIZE);
+        if (CONTROLLER_STOP_DISCOVERING == controller_msgq_data.state)
+        {
+            // Count and post under the same lock so the queue order matches the counter order.
+            std::lock_guard<std::mutex> lock(m_stop_discovery_mutex);
+            ++m_stop_discovery_posted;
+            m_controller_thread->send_message(&controller_msgq_data, CONTROLLER_MSGQ_SIZE);
+        }
+        else
+        {
+            m_controller_thread->send_message(&controller_msgq_data, CONTROLLER_MSGQ_SIZE);
+        }
     }
     MIRACASTLOG_TRACE("Exiting...");
 }
@@ -1500,6 +1532,25 @@ void MiracastController::stop_discoveryAsync(void)
     MIRACASTLOG_TRACE("Exiting...");
 }
 
+bool MiracastController::stop_discoveryAndWait(uint32_t timeout_ms)
+{
+    MIRACASTLOG_TRACE("Entering...");
+    if (nullptr == m_controller_thread)
+    {
+        MIRACASTLOG_ERROR("Controller thread not available");
+        return false;
+    }
+    stop_discoveryAsync();
+
+    std::unique_lock<std::mutex> lock(m_stop_discovery_mutex);
+    const uint64_t target = m_stop_discovery_posted;
+    bool completed = m_stop_discovery_cv.wait_for(lock, std::chrono::milliseconds(timeout_ms),
+                                                   [this, target] { return m_stop_discovery_processed >= target; });
+    MIRACASTLOG_INFO("MIRACAST_SERVICE_WFD_STOP %s", completed ? "completed" : "timed out");
+    MIRACASTLOG_TRACE("Exiting...");
+    return completed;
+}
+
 void MiracastController::restart_discoveryAsync(void)
 {
     CONTROLLER_MSGQ_STRUCT controller_msgq_data = {0};
@@ -1612,10 +1663,6 @@ void MiracastController::notify_ConnectionRequest(std::string device_name,std::s
                         m_current_device_name.c_str(), 
                         m_current_device_mac_addr.c_str());
     m_connect_req_notified = true;
-    if (0 == access("/opt/miracast_direct_request", F_OK))
-    {
-        m_connect_req_notified = false;
-    }
 
     if (nullptr != m_notify_handler)
     {
