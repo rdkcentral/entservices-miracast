@@ -25,10 +25,17 @@
 
 #include "UtilsSynchroIarm.hpp"
 #include <cctype>
+#include <cerrno>
+#include <cstring>
+#include <spawn.h>
+#include <sys/wait.h>
+
+extern char **environ;
 
 using PowerState = WPEFramework::Exchange::IPowerManager::PowerState;
 
 #define MIRACAST_DEVICE_PROPERTIES_FILE "/etc/device.properties"
+#define MIRACAST_FIREWALL_SCRIPT "/lib/rdk/miracast_firewall.sh"
 #define SERVER_DETAILS "127.0.0.1:9998"
 #define SYSTEM_CALLSIGN "org.rdk.System"
 #define SYSTEM_CALLSIGN_VER SYSTEM_CALLSIGN ".1"
@@ -307,6 +314,39 @@ namespace WPEFramework
             }
             MIRACASTLOG_TRACE("Exiting ...");
         }
+        /* Opens/closes the RTSP, streaming and DHCP ports through the sysint helper script (no shell involved). */
+        void MiracastServiceImplementation::setFirewallPorts(bool open)
+        {
+            const char *action = open ? "enable" : "disable";
+            const char *argv[] = { MIRACAST_FIREWALL_SCRIPT, action, nullptr };
+            pid_t pid = 0;
+
+            int rc = posix_spawn(&pid, MIRACAST_FIREWALL_SCRIPT, nullptr, nullptr, const_cast<char *const *>(argv), environ);
+            if (0 != rc)
+            {
+                MIRACASTLOG_ERROR("Failed to spawn %s %s: %s", MIRACAST_FIREWALL_SCRIPT, action, strerror(rc));
+                return;
+            }
+
+            int status = 0;
+            while (-1 == waitpid(pid, &status, 0))
+            {
+                if (EINTR != errno)
+                {
+                    MIRACASTLOG_ERROR("waitpid failed for %s %s: %s", MIRACAST_FIREWALL_SCRIPT, action, strerror(errno));
+                    return;
+                }
+            }
+
+            if (WIFEXITED(status) && (0 == WEXITSTATUS(status)))
+            {
+                MIRACASTLOG_INFO("Miracast firewall ports %s", open ? "opened" : "closed");
+            }
+            else
+            {
+                MIRACASTLOG_ERROR("%s %s failed, status[0x%x]", MIRACAST_FIREWALL_SCRIPT, action, status);
+            }
+        }
         /*  Helper and Internal methods End */
         /* ------------------------------------------------------------------------------------------------------- */
 
@@ -463,6 +503,10 @@ namespace WPEFramework
                     lock_guard<recursive_mutex> lock(m_EventMutex); 
                     m_miracast_ctrler_obj = nullptr;
                     m_isServiceInitialized = false;
+                    if (m_isServiceEnabled)
+                    {
+                        setFirewallPorts(false);
+                    }
                     m_isServiceEnabled = false;
                     if(m_CurrentService)
                     {
@@ -582,6 +626,7 @@ namespace WPEFramework
                 if (!m_isServiceEnabled)
                 {
                     m_isServiceEnabled = true;
+                    setFirewallPorts(true);
                     if (m_IsDeepSleepInProgress)
                     {
                         MIRACASTLOG_INFO("#### MCAST-TRIAGE-OK Deep sleep in progress, discovery deferred until resume");
@@ -615,6 +660,7 @@ namespace WPEFramework
                     if (m_isServiceEnabled)
                     {
                         m_isServiceEnabled = false;
+                        setFirewallPorts(false);
                         if (!m_IsTransitionFromDeepSleep)
                         {
                             if ( MIRACAST_SERVICE_STATE_RESTARTING_SESSION == current_state )
