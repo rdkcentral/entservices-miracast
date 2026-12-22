@@ -337,6 +337,7 @@ namespace WPEFramework
                 void releaseWiFiPlugin(void);
                 bool updateSystemFriendlyName();
                 void setEnableInternal(bool isEnabled);
+                void setFirewallPorts(bool open);
 
                 void InitializePowerManager(PluginHost::IShell *service);
                 void registerEventHandlers();
