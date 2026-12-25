@@ -494,7 +494,7 @@ MiracastError MiracastP2P::stop_discover_devices(void)
     return ret;
 }
 
-MiracastError MiracastP2P::connect_device(std::string MAC,std::string authType )
+MiracastError MiracastP2P::connect_device(const std::string& MAC,const std::string& authType )
 {
     MIRACASTLOG_TRACE("Entering...");
     MiracastError ret = MIRACAST_FAIL;
@@ -577,7 +577,7 @@ std::string MiracastP2P::get_FriendlyName(void)
     return m_friendly_name;
 }
 
-MiracastError MiracastP2P::remove_GroupInterface(std::string group_iface_name )
+MiracastError MiracastP2P::remove_GroupInterface(const std::string& group_iface_name )
 {
     MiracastError ret = MIRACAST_OK;
     MIRACASTLOG_TRACE("Entering..");

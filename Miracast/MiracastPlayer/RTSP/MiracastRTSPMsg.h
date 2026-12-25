@@ -506,20 +506,20 @@ class MiracastRTSPMsg
 
         MiracastPlayerState get_state(void);
 
-        MiracastError initiate_TCP(std::string goIP);
+        MiracastError initiate_TCP(const std::string& goIP);
         MiracastError start_streaming( VIDEO_RECT_STRUCT video_rect );
         MiracastError stop_streaming( MiracastPlayerState state );
         void set_state( MiracastPlayerState state , bool send_notification = false , MiracastPlayerReasonCode reason_code = WPEFramework::Exchange::IMiracastPlayer::REASON_CODE_SUCCESS );
         void store_srcsink_info( std::string client_name, std::string client_mac, std::string src_dev_ip, std::string sink_ip);
         MiracastError create_RTSPThread(void);
         void Release_SocketAndEpollDescriptor(void);
-        RTSP_STATUS validate_rtsp_m1_msg_m2_send_request(std::string rtsp_m1_msg_buffer);
-        RTSP_STATUS validate_rtsp_m2_request_ack(std::string rtsp_m1_response_ack_buffer);
-        RTSP_STATUS validate_rtsp_m3_response_back(std::string rtsp_m3_msg_buffer);
-        RTSP_STATUS validate_rtsp_m4_response_back(std::string rtsp_m4_msg_buffer);
-        RTSP_STATUS validate_rtsp_m5_msg_m6_send_request(std::string rtsp_m5_msg_buffer);
-        RTSP_STATUS validate_rtsp_m6_ack_m7_send_request(std::string rtsp_m6_ack_buffer);
-        RTSP_STATUS validate_rtsp_trigger_request_ack(std::string rtsp_trigger_req_ack_buffer , std::string received_seq_num );
+        RTSP_STATUS validate_rtsp_m1_msg_m2_send_request(const std::string& rtsp_m1_msg_buffer);
+        RTSP_STATUS validate_rtsp_m2_request_ack(const std::string& rtsp_m1_response_ack_buffer);
+        RTSP_STATUS validate_rtsp_m3_response_back(const std::string& rtsp_m3_msg_buffer);
+        RTSP_STATUS validate_rtsp_m4_response_back(const std::string& rtsp_m4_msg_buffer);
+        RTSP_STATUS validate_rtsp_m5_msg_m6_send_request(const std::string& rtsp_m5_msg_buffer);
+        RTSP_STATUS validate_rtsp_m6_ack_m7_send_request(const std::string& rtsp_m6_ack_buffer);
+        RTSP_STATUS validate_rtsp_trigger_request_ack(const std::string& rtsp_trigger_req_ack_buffer , std::string received_seq_num );
         RTSP_STATUS validate_rtsp_post_m1_m7_xchange(std::string rtsp_post_m1_m7_xchange_buffer);
         RTSP_STATUS rtsp_sink2src_request_msg_handling(eCONTROLLER_FW_STATES state);
         RTSP_STATUS validate_rtsp_receive_buffer_handling(std::string rtsp_msg_buffer);
@@ -533,9 +533,9 @@ class MiracastRTSPMsg
         const char* get_errorcode_string(RTSP_ERRORCODES error_code);
         const char* get_parser_field_by_index(RTSP_PARSER_FIELDS parse_field);
         std::string get_parser_field_value(RTSP_PARSER_FIELDS parse_field);
-        std::string get_parser_field_n_value_by_name(std::string request_field_name );
-        std::string parse_received_parser_field_value(std::string rtsp_msg_buffer , RTSP_PARSER_FIELDS parse_field );
-        std::string generate_request_response_msg(RTSP_MSG_FMT_SINK2SRC msg_fmt_needed, std::string received_session_no , std::string append_data1 , RTSP_ERRORCODES error_code = RTSP_ERRORCODE_OK );
+        std::string get_parser_field_n_value_by_name(const std::string& request_field_name );
+        std::string parse_received_parser_field_value(const std::string& rtsp_msg_buffer , RTSP_PARSER_FIELDS parse_field );
+        std::string generate_request_response_msg(RTSP_MSG_FMT_SINK2SRC msg_fmt_needed, const std::string& received_session_no , std::string append_data1 , RTSP_ERRORCODES error_code = RTSP_ERRORCODE_OK );
         bool IsValidSequenceNumber(std::string& receivedSequenceNum);
         std::string get_RequestSequenceNumber(void);
         std::string generate_RequestSequenceNumber(void);
@@ -543,7 +543,7 @@ class MiracastRTSPMsg
         unsigned int get_wait_timeout(void);
         RTSP_STATUS receive_buffer_timedOut(int sockfd, void *buffer, size_t buffer_len , unsigned int wait_time_ms = RTSP_REQUEST_RECV_TIMEOUT );
         bool wait_data_timeout(int m_Sockfd, unsigned int ms);
-        RTSP_STATUS send_rstp_msg(int sockfd, std::string rtsp_response_buffer);
+        RTSP_STATUS send_rstp_msg(int sockfd, const std::string& rtsp_response_buffer);
         MiracastError updateVideoRectangle( const VIDEO_RECT_STRUCT& videorect );
         int validateGetParameterContentLength(std::string& input);
 

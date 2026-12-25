@@ -209,7 +209,7 @@ std::string MiracastController::parse_p2p_event_data(const char *tmpBuff, const 
     return std::string(return_buf);
 }
 
-std::string MiracastController::getifNameByIPv4(std::string ip_address)
+std::string MiracastController::getifNameByIPv4(const std::string& ip_address)
 {
     struct ifaddrs *ifaddrList = nullptr, *currentifa = nullptr;
     int family, s;
@@ -256,7 +256,7 @@ std::string MiracastController::getifNameByIPv4(std::string ip_address)
     return ifaceName;
 }
 
-std::string MiracastController::start_DHCPClient(std::string interface, std::string &default_gw_ip_addr)
+std::string MiracastController::start_DHCPClient(const std::string& interface, std::string &default_gw_ip_addr)
 {
     MIRACASTLOG_TRACE("Entering...");
     char data[1024] = {0};
@@ -345,7 +345,7 @@ std::string MiracastController::start_DHCPClient(std::string interface, std::str
     return local_addr;
 }
 
-std::string MiracastController::start_DHCPServer(std::string interface)
+std::string MiracastController::start_DHCPServer(const std::string& interface)
 {
     MIRACASTLOG_TRACE("Entering...");
     std::string command = "";
@@ -704,7 +704,7 @@ void MiracastController::create_DeviceCacheData(std::string deviceMAC,std::strin
     MIRACASTLOG_TRACE("Exiting...");
 }
 
-DeviceInfo *MiracastController::get_device_details(std::string MAC)
+DeviceInfo *MiracastController::get_device_details(const std::string& MAC)
 {
     DeviceInfo *deviceInfo = nullptr;
     std::size_t found;
@@ -722,7 +722,7 @@ DeviceInfo *MiracastController::get_device_details(std::string MAC)
     return deviceInfo;
 }
 
-std::string MiracastController::get_device_name(std::string mac_address)
+std::string MiracastController::get_device_name(const std::string& mac_address)
 {
     MIRACASTLOG_TRACE("Entering...");
     size_t found;
@@ -1460,7 +1460,7 @@ void MiracastController::flush_current_session(void )
     MIRACASTLOG_TRACE("Exiting...");
 }
 
-void MiracastController::accept_client_connection(std::string is_accepted)
+void MiracastController::accept_client_connection(const std::string& is_accepted)
 {
     CONTROLLER_MSGQ_STRUCT controller_msgq_data = {0};
 
@@ -1593,7 +1593,7 @@ void MiracastController::reset_WFDSourceName(void)
     m_connected_device_name.clear();
 }
 
-void MiracastController::set_SourcePeerIface(std::string& devMac, std::string peer_iface_mac)
+void MiracastController::set_SourcePeerIface(std::string& devMac, const std::string& peer_iface_mac)
 {
     MIRACASTLOG_TRACE("Entering...");
     DeviceInfo *device_info_ptr = MiracastController::get_device_details(devMac);
